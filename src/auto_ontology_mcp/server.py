@@ -992,5 +992,8 @@ def build_server(settings: Settings | None = None, service: OntologyService | No
     async def health(_: Request) -> JSONResponse:
         return JSONResponse({"status": "ok", "version": __version__})
 
+    from .web_api import register_web  # noqa: PLC0415  (read-only REST API and /ui viewer)
+
+    register_web(mcp, svc)
     mcp.service = svc  # type: ignore[attr-defined]
     return mcp
