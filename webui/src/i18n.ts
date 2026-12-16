@@ -102,7 +102,7 @@ const zh = {
 };
 type Dict = typeof zh;
 const en: Dict = {
-  title: "Ontology Viewer",
+  title: "Ontology",
   subtitle: "Business meaning, connected to data",
   termsIntro: "Business definitions, semantic attributes and traceable sources",
   catalogIntro:
