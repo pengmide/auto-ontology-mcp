@@ -31,3 +31,6 @@ server.
 
 The graph canvas (`src/nv/components/explorationPage/graph/`) and its icons are NVIDIA Auto
 Ontology's own code (Apache-2.0); see `src/nv/README.md`.
+
+The viewer's semantic/physical information split, graph interactions, and comparison with the
+reference application are documented in [REDESIGN.md](REDESIGN.md).

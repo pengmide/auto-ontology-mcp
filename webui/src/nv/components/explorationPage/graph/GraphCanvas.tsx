@@ -1290,6 +1290,8 @@ export const GraphCanvas = ({
 				simNode.vy = 0;
 			});
 			bboxFreezeArmed = false;
+			// Freeze a live expansion extent before an isolated drag.
+			if (renderer.getCustomBBox() == null) renderer.setCustomBBox(renderer.getBBox());
 			simulation.alphaTarget(0).alpha(0).stop();
 			// Camera pan is a second, independent gesture on the same
 			// mousedown+move. Even with the per-move `preventSigmaDefault()`
@@ -1535,6 +1537,9 @@ export const GraphCanvas = ({
 			// only the newly-pushed ones get initialized.
 			simulation.nodes(simNodes);
 			linkForce.links(simLinks);
+			// Local viewer adaptation: follow the live extent while a structural
+			// change settles, rather than cropping it to the previous frozen box.
+			renderer.setCustomBBox(null);
 			bboxFreezeArmed = true;
 			simulation.alphaDecay(DEFAULT_ALPHA_DECAY).alpha(0.5).restart();
 			renderer.refresh();
@@ -1642,6 +1647,9 @@ export const GraphCanvas = ({
 
 			simulation.nodes(simNodes);
 			linkForce.links(simLinks);
+			// Local viewer adaptation: follow the live extent while a structural
+			// change settles, rather than cropping it to the previous frozen box.
+			renderer.setCustomBBox(null);
 			bboxFreezeArmed = true;
 			simulation.alphaDecay(DEFAULT_ALPHA_DECAY).alpha(0.4).restart();
 			renderer.refresh();
