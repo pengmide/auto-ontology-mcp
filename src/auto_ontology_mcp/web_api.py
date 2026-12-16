@@ -500,7 +500,7 @@ class WebApi:
                 continue
             if kinds and (t.get("kind") or "entity") not in kinds:
                 continue
-            if query and query not in t["name"].casefold() and not any(query in str(s).casefold() for s in _list(t.get("synonyms"))):
+            if query and not any(query in str(v or "").casefold() for v in [t["name"], t.get("description"), *_list(t.get("synonyms"))]):
                 continue
             rows.append(t)
         n_col = {tid: len(m.attrs_by_term.get(tid, [])) for tid in m.terms}

@@ -160,3 +160,14 @@ def test_token_prefix_reaches_the_api(modeled: OntologyService) -> None:
     c = TestClient(app)
     assert c.get("/api/terms").status_code == 401
     assert c.get("/s3cret/api/terms").status_code == 200
+
+
+def test_terms_search_matches_description_case_insensitively(client: TestClient, modeled: OntologyService) -> None:
+    term = _first_term(client)
+    marker = "DescriptionOnlyNeedle"
+    assert marker.casefold() not in (term["name"] + " ".join(term["synonyms"])).casefold()
+    with modeled.store.tx() as con:
+        con.execute("UPDATE term SET description = ? WHERE id = ?", (f"Definition contains {marker} here", term["id"]))
+    result = client.get("/api/terms", params={"query": "descriptiononlyneedle"}).json()
+    assert [row["id"] for row in result["terms"]] == [term["id"]]
+    assert client.get("/api/terms", params={"query": "absent-description-needle"}).json()["total"] == 0
