@@ -127,7 +127,9 @@ export const Catalog = ({
             >
               <div className="item-title">
                 {tb.name}{" "}
-                {tb.table_type !== "base table" && <Tag>{tb.table_type}</Tag>}
+                {tb.table_type !== "base table" && (
+                  <Tag>{tb.table_type === "view" ? "视图" : "物化视图"}</Tag>
+                )}
                 {tb.terms_count > 0 && (
                   <span className="dot" title={t.modeled} />
                 )}
@@ -223,7 +225,7 @@ const TableView = ({ id }: { id: string }) => {
                 <td className="muted">{c.ordinal_position}</td>
                 <td>
                   <code>{c.column_name}</code>
-                  {c.is_unique ? <Tag>unique</Tag> : null}
+                  {c.is_unique ? <Tag>唯一</Tag> : null}
                 </td>
                 <td>{c.data_type}</td>
                 <td>{c.description}</td>

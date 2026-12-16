@@ -8,9 +8,24 @@ column grid without losing business names and definitions.
 
 Long definitions use a verbatim preview with an explicit expand action. Paragraphs and numbered
 rules remain readable when expanded; the viewer does not generate summaries or infer structure.
-Property lists initially show six cards, with search and an explicit show-all action. SQL text
-and additional sample values are available on demand. Chinese and English labels follow the
-browser language, as before.
+The interface uses Chinese labels only, independent of browser locale. The concept directory
+searches names, synonyms and definitions; filters by kind, status, datasource and schema;
+groups by kind or datasource, sorts by name or counts, and paginates at 25 items. Full-page
+concept details separate overview, semantic attributes, SQL definitions, relations and sources
+into five URL-addressable tabs. Directory query parameters survive detail navigation, and
+return restores the directory scroll position. Previous/next follows the filtered ordering.
+Semantic attributes have their own searchable tab rather than a preview on the overview.
+Business relations filter by direction and type; SQL expressions have a copy action. Failed
+detail sections can be retried independently. Synonyms beyond five expand on demand.
+
+The sidebar is 224px expanded and 64px collapsed, with an explicit toggle and localStorage
+preference. Below 768px it becomes a modal drawer with Escape, focus containment and a
+backdrop. The footer shows read-only workspace information and the version from /api/x/meta.
+The existing canvas ResizeObserver adapts graph rendering when the sidebar width changes.
+
+The backend term search also matches description using case-insensitive substring matching;
+API envelopes and privacy restrictions remain unchanged. Business concepts may have no
+physical table; entity and concept are labeled 表级实体 and 业务概念 respectively.
 
 The exploration view reuses the existing NVIDIA canvas. Its integration adds search/focus,
 node-kind filters, hover previews, relationship visibility, direct-edge highlighting and
@@ -31,7 +46,7 @@ This is a comparison with the locally reviewed NVIDIA Auto Ontology frontend at 
 
 | Capability | NVIDIA frontend | This viewer |
 | --- | --- | --- |
-| Concepts, definitions, synonyms, column and SQL properties | Yes | Read-only; semantic cards and source links |
+| Concepts, definitions, synonyms, column and SQL properties | Yes | Read-only directory and full-page details with five tabs; semantic cards and source links |
 | Datasource/schema/table/column browsing | Yes | Read-only, with modeling coverage and PII samples withheld |
 | Semantic/data graphs, pan/zoom, search, hover, node-kind filters | Yes | Yes; search is limited to loaded objects |
 | Expand concepts and tables | Yes | Yes, including tables reached from a concept |
@@ -53,8 +68,7 @@ not the full NVIDIA application.
 
 Build with `npm run build` (TypeScript checks included). Verify against a populated read-only
 server: concept selection and filtering; long description expand/collapse; semantic property
-search/show-all; source links and back links; catalog samples and join evidence; graph search,
+search; source links and back links; catalog samples and join evidence; graph search,
 node and edge selection, kind/edge visibility, double-click expansion/collapse, expansion of a
-reached table, clear expansions and layer switching; changelog details. Check Chinese and
-English, a narrow viewport, empty data and failed requests. WebGL screenshots require a browser
+reached table, clear expansions and layer switching; changelog details. Check Chinese labels with a non-Chinese browser locale, a narrow viewport, empty data and failed requests. WebGL screenshots require a browser
 with working hardware or software WebGL.

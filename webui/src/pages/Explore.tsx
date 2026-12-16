@@ -291,14 +291,12 @@ export const Explore = ({ layer }: { layer: "semantic" | "data" }) => {
               terms: { id: string; name: string; description: string | null }[];
               terms_total: number;
             };
-          }>(`exploration/tables/${enc(id)}/details`).then(
-            (r) => r.data,
-          ),
+          }>(`exploration/tables/${enc(id)}/details`).then((r) => r.data),
         ]);
         const href = `#/catalog/${enc(table.database_id)}/${enc(table.schema_id)}/${enc(id)}`;
         add({
           id: `schema:${table.schema_id}`,
-          name: table.schema_name || "(default)",
+          name: table.schema_name || "（默认）",
           kind: "schema",
           href: `#/catalog/${enc(table.database_id)}/${enc(table.schema_id)}`,
         });
@@ -377,8 +375,7 @@ export const Explore = ({ layer }: { layer: "semantic" | "data" }) => {
   };
   const baseLink = graph?.links.find((l) => `${l.source}:${l.target}` === edge);
   const selectedLink =
-    baseLink ??
-    (edge ? expansionEdges.current.get(edge) : undefined);
+    baseLink ?? (edge ? expansionEdges.current.get(edge) : undefined);
   const highlightedPath = selectedLink
     ? { nodeIds: [selectedLink.source, selectedLink.target], edgeKeys: [edge!] }
     : null;
@@ -539,7 +536,7 @@ export const Explore = ({ layer }: { layer: "semantic" | "data" }) => {
       <div className={`canvas-wrap ${active || edge ? "has-selection" : ""}`}>
         <div className="graph-caption">
           <span className="eyebrow">
-            {layer === "semantic" ? "SEMANTIC NETWORK" : "DATA NETWORK"}
+            {layer === "semantic" ? "概念关系网络" : "数据关系网络"}
           </span>
           <strong>
             {graph?.nodes.length ?? 0}{" "}
@@ -614,21 +611,19 @@ export const Explore = ({ layer }: { layer: "semantic" | "data" }) => {
             >
               ×
             </button>
-            {edge &&
-              selectedLink &&
-              !baseLink && (
-                <>
-                  <div className="eyebrow">{t.joins}</div>
-                  <h3>
-                    {objects[selectedLink.source]?.name} →{" "}
-                    {objects[selectedLink.target]?.name}
-                  </h3>
-                  <p className="muted small">
-                    {kindLabel(objects[selectedLink.source]?.kind ?? "term")} →{" "}
-                    {kindLabel(objects[selectedLink.target]?.kind ?? "column")}
-                  </p>
-                </>
-              )}
+            {edge && selectedLink && !baseLink && (
+              <>
+                <div className="eyebrow">{t.joins}</div>
+                <h3>
+                  {objects[selectedLink.source]?.name} →{" "}
+                  {objects[selectedLink.target]?.name}
+                </h3>
+                <p className="muted small">
+                  {kindLabel(objects[selectedLink.source]?.kind ?? "term")} →{" "}
+                  {kindLabel(objects[selectedLink.target]?.kind ?? "column")}
+                </p>
+              </>
+            )}
             {active &&
               objects[active] &&
               !dto.nodes.some((n) => n.id === active) && (

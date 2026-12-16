@@ -2,7 +2,22 @@ import { Component, useState, type ReactNode } from "react";
 import { t } from "./i18n";
 
 export const Status = ({ value }: { value: string | null | undefined }) =>
-  value ? <span className={`badge badge-${value}`}>{value}</span> : null;
+  value ? (
+    <span className={`badge badge-${value}`}>
+      {(
+        {
+          draft: "草稿",
+          certified: "已认证",
+          deprecated: "已弃用",
+          accepted: "已接受",
+          proposed: "待审核",
+          rejected: "已拒绝",
+          valid: "有效",
+          invalid: "无效",
+        } as Record<string, string>
+      )[value] ?? value}
+    </span>
+  ) : null;
 
 export const Tag = ({ children }: { children: ReactNode }) => (
   <span className="tag">{children}</span>
@@ -66,8 +81,7 @@ export const Samples = ({
 export const Json = ({ value }: { value: unknown }) => {
   if (value === null || value === undefined || value === "")
     return <span className="muted">—</span>;
-  if (typeof value === "string")
-    return <span className="pre-wrap">{value}</span>;
+  if (typeof value === "string") return <span className="pre-wrap">{value}</span>;
   return <pre className="json">{JSON.stringify(value, null, 2)}</pre>;
 };
 
